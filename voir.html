@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Boîte — Voir</title>
+  <meta name="theme-color" content="#0E8A4B">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="flag-strip"><span></span><span></span><span></span></div>
+
+  <div class="page-shell">
+    <header class="header-band is-green">
+      <img src="assets/logo.png" alt="" class="header-logo">
+      <div>
+        <h1>Lire les messages</h1>
+        <span class="header-badge">Choisis un destinataire</span>
+      </div>
+    </header>
+
+    <div class="sheet">
+
+      <div class="chef-row">
+        <button type="button" class="chef-row-btn" data-chef="Chef Roky" aria-expanded="false">
+          Chef Roky
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="password-panel" data-panel="Chef Roky" hidden>
+          <input type="password" class="password-input" placeholder="Mot de passe">
+          <button type="button" class="btn btn-gold btn-ouvrir">Ouvrir</button>
+          <p class="form-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="chef-row">
+        <button type="button" class="chef-row-btn" data-chef="Chef Touré" aria-expanded="false">
+          Chef Touré
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="password-panel" data-panel="Chef Touré" hidden>
+          <input type="password" class="password-input" placeholder="Mot de passe">
+          <button type="button" class="btn btn-gold btn-ouvrir">Ouvrir</button>
+          <p class="form-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="sheet-spacer"></div>
+
+      <a href="index.html" class="btn btn-outline btn-outline-green">Retour</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">By Hyrit</footer>
+
+  <script src="js/chef-access.js"></script>
+  <script src="js/voir.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

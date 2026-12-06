@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Boîte — Écrire</title>
+  <meta name="theme-color" content="#F3801B">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="flag-strip"><span></span><span></span><span></span></div>
+
+  <div class="page-shell">
+    <header class="header-band is-orange">
+      <img src="assets/logo.png" alt="" class="header-logo">
+      <div>
+        <h1>Écrire un message</h1>
+        <span class="header-badge">🔒 Anonyme</span>
+      </div>
+    </header>
+
+    <div class="sheet">
+      <div id="ecrire-form-fields">
+        <div>
+          <label for="chef-select" class="field-label">Destinataire</label>
+          <div class="select-wrap">
+            <select id="chef-select">
+              <option value="" disabled selected>Choisir un chef</option>
+              <option value="Chef Roky">Chef Roky</option>
+              <option value="Chef Touré">Chef Touré</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="message-text" class="field-label">Message</label>
+          <textarea id="message-text" placeholder="Écris ta suggestion ou ta critique..." maxlength="2000"></textarea>
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <button id="envoyer-btn" type="button" class="btn btn-success">Envoyer</button>
+      </div>
+
+      <div class="sheet-spacer"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">By Hyrit</footer>
+
+  <!-- Firebase (SDK compat, un script par fichier) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/firestore-service.js"></script>
+  <script src="js/ecrire.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

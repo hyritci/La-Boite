@@ -1,0 +1,522 @@
+/* ===========================================================================
+   LA BOÎTE — Feuille de style unique
+   Palette et typo inspirées du drapeau ivoirien (orange / blanc / vert) et
+   du thème "boîte à suggestions" du logo. Un seul système de boutons et de
+   "fiches" (sheet) réutilisé sur toutes les pages — voir sections ci-dessous.
+   =========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Couleurs de marque */
+  --orange:       #F3801B;
+  --orange-dark:  #C4650E;
+  --orange-soft:  #FDE7CE;
+  --green:        #0E8A4B;
+  --green-dark:   #0A6137;
+  --green-soft:   #DCF1E4;
+  --gold:         #D9A441;
+  --gold-dark:    #A97A1F;
+
+  /* Neutres */
+  --cream:   #FFFCF6;
+  --white:   #FFFFFF;
+  --ink:     #2B2B28;
+  --ink-soft:#6B6B66;
+  --border:  #E7E1D4;
+  --danger:  #B3261E;
+
+  /* Échelle */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+
+  --font-display: 'Baloo 2', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+
+a { color: inherit; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Focus clavier toujours visible (accessibilité) */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Bandeau tricolore — signature visuelle présente en haut de chaque page
+   --------------------------------------------------------------------------- */
+.flag-strip {
+  display: flex;
+  height: 6px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.flag-strip span { flex: 1; }
+.flag-strip span:nth-child(1) { background: var(--orange); }
+.flag-strip span:nth-child(2) { background: var(--white); }
+.flag-strip span:nth-child(3) { background: var(--green); }
+
+/* ---------------------------------------------------------------------------
+   Boutons — un seul système, décliné par couleur. Effet "pressable" :
+   une ombre pleine sous le bouton qui s'efface quand on appuie, pour
+   rappeler le geste de glisser un mot dans une boîte.
+   --------------------------------------------------------------------------- */
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 17px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--orange-dark), 0 8px 16px rgba(196, 101, 14, 0.22);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--orange-dark), 0 2px 6px rgba(196, 101, 14, 0.2);
+}
+
+.btn-success {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--green-dark), 0 8px 16px rgba(10, 97, 55, 0.22);
+}
+.btn-success:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--green-dark), 0 2px 6px rgba(10, 97, 55, 0.2);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--green-dark);
+  box-shadow: 0 4px 0 var(--gold-dark), 0 8px 16px rgba(169, 122, 31, 0.22);
+}
+.btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--gold-dark), 0 2px 6px rgba(169, 122, 31, 0.2);
+}
+
+.btn-outline {
+  background: transparent;
+  color: currentColor;
+  border: 2px solid currentColor;
+  box-shadow: none;
+}
+.btn-outline:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-outline-orange { color: var(--orange); border-color: var(--orange); }
+.btn-outline-green { color: var(--green); border-color: var(--green); }
+
+.btn-text {
+  display: inline-block;
+  width: auto;
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-transform: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  padding: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Structure commune des pages intérieures : bandeau de couleur en haut
+   + "fiche" blanche qui remonte par-dessus (le contenu réel vit dedans).
+   --------------------------------------------------------------------------- */
+.page-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header-band {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  color: var(--white);
+}
+.header-band.is-orange { background: var(--orange); }
+.header-band.is-green { background: var(--green); }
+
+.header-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--white);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.header-band h1 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.sheet {
+  flex: 1;
+  background: var(--white);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  margin-top: -24px;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 560px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sheet-spacer { flex: 1; }
+
+#ecrire-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.site-footer {
+  text-align: center;
+  padding: var(--space-2) 0 var(--space-3);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Page d'accueil
+   --------------------------------------------------------------------------- */
+.home-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-3);
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.home-logo {
+  width: min(56vw, 240px);
+  height: auto;
+}
+
+.home-tagline {
+  margin-top: -16px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  max-width: 320px;
+}
+
+.home-actions {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ---------------------------------------------------------------------------
+   Champs de formulaire (écrire)
+   --------------------------------------------------------------------------- */
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.select-wrap {
+  position: relative;
+}
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--orange);
+  border-bottom: 2px solid var(--orange);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+select, textarea, input[type="password"] {
+  width: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  padding: 16px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select {
+  padding-right: 44px;
+}
+
+textarea {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-error {
+  background: #FDEDEC;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Sélection d'un chef + mot de passe (voir.html)
+   --------------------------------------------------------------------------- */
+.chef-row {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.chef-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--white);
+  border: none;
+  padding: 18px 20px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.chef-row-btn .chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--orange);
+  border-bottom: 2px solid var(--orange);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+.chef-row-btn[aria-expanded="true"] .chevron {
+  transform: rotate(45deg);
+}
+
+.password-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 20px 20px;
+  background: var(--cream);
+}
+
+/* ---------------------------------------------------------------------------
+   Liste de messages (messages.html)
+   --------------------------------------------------------------------------- */
+.message-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message-card {
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.message-card p {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.message-date {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: var(--space-4) var(--space-2);
+}
+
+/* ---------------------------------------------------------------------------
+   Page de confirmation — le seul moment "plein écran coloré" de l'appli
+   --------------------------------------------------------------------------- */
+.page-confirmation {
+  background: var(--green);
+  color: var(--white);
+}
+
+.confirm-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+}
+
+.confirm-badge {
+  width: 96px;
+  height: 96px;
+  margin-bottom: var(--space-1);
+}
+
+.confirm-check-circle {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 4;
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: draw-circle 0.5s ease-out forwards;
+}
+
+.confirm-check-mark {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: draw-mark 0.3s ease-out 0.45s forwards;
+}
+
+@keyframes draw-circle {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes draw-mark {
+  to { stroke-dashoffset: 0; }
+}
+
+.confirm-title {
+  font-size: 1.7rem;
+}
+
+.confirm-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 320px;
+}
+
+.confirm-actions {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.confirm-actions .btn-outline {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+/* ---------------------------------------------------------------------------
+   Petits ajustements responsives
+   --------------------------------------------------------------------------- */
+@media (min-width: 480px) {
+  .header-band h1 { font-size: 1.6rem; }
+  .confirm-title { font-size: 2rem; }
+}
